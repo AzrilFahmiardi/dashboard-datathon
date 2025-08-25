@@ -15,7 +15,15 @@ export default function Dashboard() {
   useEffect(() => {
     const userTypeParam = searchParams.get('userType');
     if (userTypeParam) {
-      setUserType(userTypeParam);
+      // Redirect to specific dashboard based on user type
+      if (userTypeParam === 'brand') {
+        window.location.href = '/dashboard/brand';
+      } else if (userTypeParam === 'influencer') {
+        window.location.href = '/dashboard/influencer';
+      }
+    } else {
+      // If no userType specified, redirect to login
+      window.location.href = '/';
     }
   }, [searchParams]);
 
@@ -50,7 +58,8 @@ export default function Dashboard() {
   };
 
   const handleUserTypeChange = (type) => {
-    setUserType(type);
+    // Remove this functionality - users can't change type after login
+    // setUserType(type);
   };
 
   const handleCreateCampaign = () => {
@@ -73,7 +82,7 @@ export default function Dashboard() {
   return (
     <div className="flex h-screen bg-gray-50 font-sans">
       {/* Sidebar */}
-      <Sidebar userType={userType} onUserTypeChange={handleUserTypeChange} />
+      <Sidebar userType={userType} />
       
       {/* Main Content */}
       <div className="flex-1 flex flex-col overflow-hidden">

@@ -8,10 +8,11 @@ import {
   Settings, 
   User, 
   Briefcase,
-  Home
+  Home,
+  LogOut
 } from 'lucide-react';
 
-export default function Sidebar({ userType, onUserTypeChange }) {
+export default function Sidebar({ userType }) {
   const [activeItem, setActiveItem] = useState('overview');
 
   const brandMenuItems = [
@@ -42,34 +43,10 @@ export default function Sidebar({ userType, onUserTypeChange }) {
           </div>
           <div>
             <h1 className="text-xl font-semibold text-gray-900">InfluenceHub</h1>
-            <p className="text-sm text-gray-500">Dashboard</p>
+            <p className="text-sm text-blue-600 font-medium">
+              {userType === 'brand' ? 'Brand Dashboard' : 'Influencer Dashboard'}
+            </p>
           </div>
-        </div>
-      </div>
-
-      {/* User Type Switcher */}
-      <div className="p-4 border-b border-gray-200">
-        <div className="flex bg-gray-100 rounded-lg p-1">
-          <button
-            onClick={() => onUserTypeChange('brand')}
-            className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors ${
-              userType === 'brand'
-                ? 'bg-white text-gray-900 shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            Brand
-          </button>
-          <button
-            onClick={() => onUserTypeChange('influencer')}
-            className={`flex-1 py-2 px-3 rounded-md text-sm font-medium transition-colors ${
-              userType === 'influencer'
-                ? 'bg-white text-gray-900 shadow-sm'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-          >
-            Influencer
-          </button>
         </div>
       </div>
 
@@ -99,17 +76,24 @@ export default function Sidebar({ userType, onUserTypeChange }) {
 
       {/* User Info */}
       <div className="p-4 border-t border-gray-200">
-        <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 bg-gray-300 rounded-full flex items-center justify-center">
-            <User className="w-4 h-4 text-gray-600" />
+        <div className="flex items-center space-x-3 mb-3">
+          <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+            <User className="w-4 h-4 text-blue-600" />
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-gray-900 truncate">
-              {userType === 'brand' ? 'Brand Manager' : 'Influencer'}
+              {userType === 'brand' ? 'Brand Manager' : 'Content Creator'}
             </p>
             <p className="text-xs text-gray-500 truncate">user@example.com</p>
           </div>
         </div>
+        <button
+          onClick={() => window.location.href = '/'}
+          className="w-full flex items-center space-x-2 px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition-colors"
+        >
+          <LogOut className="w-4 h-4" />
+          <span>Sign Out</span>
+        </button>
       </div>
     </div>
   );

@@ -190,8 +190,12 @@ function AuthPage({ authType, setAuthType, userType, setUserType, setShowAuth })
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Simulate successful auth - redirect to dashboard
-    window.location.href = `/dashboard?userType=${userType}`;
+    // Simulate successful auth - redirect to appropriate dashboard
+    if (userType === 'brand') {
+      window.location.href = '/dashboard/brand';
+    } else {
+      window.location.href = '/dashboard/influencer';
+    }
   };
 
   const handleChange = (e) => {
